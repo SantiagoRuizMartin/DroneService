@@ -1,3 +1,5 @@
+import QuoteForm from "./components/quote-form";
+
 const services = [
   {
     title: "Mapeo de terrenos",
@@ -50,7 +52,7 @@ export default function Home() {
           Comparte la ubicación, el cultivo y el tamaño aproximado de tu terreno
           para que podamos conocer tus necesidades.
         </p>
-        <a href="mailto:hello@example.com">hello@example.com</a>
+        <QuoteForm />
       </section>
     </main>
   );

@@ -93,9 +93,42 @@ p {
   margin-bottom: 40px;
 }
 
-a:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 3px solid #b36a00;
   outline-offset: 5px;
+}
+
+.quote-form {
+  display: grid;
+  gap: 12px;
+  max-width: 600px;
+}
+
+.quote-form label {
+  font-weight: 700;
+}
+
+.quote-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #668572;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+
+.quote-form button {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quote-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 @media (max-width: 700px) {
