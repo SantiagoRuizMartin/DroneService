@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Quote {
+  id        String   @id @default(cuid())
+  name      String   @db.VarChar(100)
+  email     String   @db.VarChar(254)
+  location  String   @db.VarChar(200)
+  crop      String   @db.VarChar(100)
+  hectares  Decimal  @db.Decimal(9, 2)
+  createdAt DateTime @default(now())
+}

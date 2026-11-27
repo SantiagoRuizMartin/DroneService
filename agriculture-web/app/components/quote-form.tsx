@@ -31,7 +31,7 @@ export default function QuoteForm() {
 
   return (
     <form className="quote-form" onSubmit={handleSubmit} aria-busy={pending}>
-      <p>Formulario de práctica: los datos se validan, pero todavía no se guardan ni se envían por correo.</p>
+      <p>Completa tus datos para registrar una solicitud de cotización. No se envían notificaciones por correo todavía.</p>
       <label htmlFor="name">Nombre</label>
       <input id="name" name="name" autoComplete="name" required maxLength={100} />
 
@@ -48,7 +48,7 @@ export default function QuoteForm() {
       <input id="hectares" name="hectares" type="number" min="0.01" max="1000000" step="0.01" required />
 
       <button className="button" type="submit" disabled={pending}>
-        {pending ? "Validando…" : "Probar solicitud"}
+        {pending ? "Enviando…" : "Solicitar cotización"}
       </button>
       <p role="status" aria-live="polite">{message}</p>
     </form>

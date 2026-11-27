@@ -1,3 +1,5 @@
+import { getPrisma } from "../../lib/prisma";
+
 export async function POST(request: Request) {
   let data: unknown;
   try {
@@ -30,6 +32,18 @@ export async function POST(request: Request) {
     return Response.json({ message: "El área debe estar entre 0,01 y 1.000.000 de hectáreas." }, { status: 400 });
   }
 
-  // Persistence and email delivery will be added in the next lesson.
-  return Response.json({ message: "Validación completada. Esta prueba no guarda ni envía tu solicitud." });
+  try {
+    await getPrisma().quote.create({
+      data: {
+        name: (fields.name as string).trim(),
+        email: (fields.email as string).trim(),
+        location: (fields.location as string).trim(),
+        crop: (fields.crop as string).trim(),
+        hectares,
+      },
+    });
+    return Response.json({ message: "Tu solicitud de cotización se guardó correctamente." }, { status: 201 });
+  } catch {
+    return Response.json({ message: "No fue posible guardar tu solicitud. Inténtalo de nuevo más tarde." }, { status: 503 });
+  }
 }
